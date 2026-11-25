@@ -19,7 +19,7 @@ Skip it for a known error with a stack trace and no reproduction problem; fix th
 
 ## Install
 
-Copy the `diagnose` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and pick another folder name rather than replacing it. Never delete anything to make room.
+Copy the `diagnose` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and ask the owner rather than replacing it. If you rename, change the folder name and the SKILL.md `name` field together. Never delete anything to make room.
 
 ## Files
 
@@ -31,7 +31,7 @@ Copy the `diagnose` folder into the skills directory your harness reads. Copy on
 | `references/defense-in-depth.md` | Validate at every layer after the fix |
 | `scripts/hitl-loop.template.sh` | Scaffold for a loop a human must drive; copy and edit the steps |
 
-Each file stands alone inside this folder; nothing links outside it.
+Each file stands alone inside this folder. The only pointers outside it are the repo-root `ADAPTING.md` (the shared placeholder list, also given in SKILL.md) and `NOTICE.md` (credits); the skill runs without either.
 
 ## Adapt to your model and harness
 

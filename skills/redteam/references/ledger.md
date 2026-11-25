@@ -11,7 +11,7 @@ The ledger is what stops the fix loop from repeating itself. It is a markdown ta
 | class | The gap class from `references/lenses.md`. |
 | files | The files the finding is about, sorted alphabetically, joined with a comma. |
 | anchor | A symbol, heading or config key inside the first listed file, copied exactly. |
-| anchor text | The anchored lines, verbatim, at most 5 lines per listed file, each block prefixed with its file name (`a.md: ...`). Write `\|` for a pipe character. |
+| anchor text | The anchored lines in the first file of the sorted list only, verbatim, at most 5 lines. Write `\|` for a pipe character. |
 | status | `open`, `fixed`, `rejected` or `parked`. |
 | fixed x | How many times the key has been marked fixed. Starts at 0. |
 | seen | The rounds in which the judge raised the key, for example `1,2`. |
@@ -28,12 +28,14 @@ For every finding the judge returns:
 2. No row: append one with status `open`, `fixed x` 0, seen = this round, anchor text = the verbatim anchored lines from the file now.
 3. A row exists and its status is `open` or `parked`: add this round to seen. Nothing else changes.
 4. A row exists with status `fixed` or `rejected`:
-   - Read the anchored lines in every listed file now. If every file's lines equal its stored block (ignoring only trailing whitespace), the finding is **suppressed**; if any listed file differs from its stored block, go to the reopen case below. A suppressed finding only gets this round added to seen; nothing else changes.
+   - Read the anchored lines in the first file now. If they equal the stored anchor text (ignoring only trailing whitespace), the finding is **suppressed**; if they differ, go to the reopen case below. A suppressed finding only gets this round added to seen; nothing else changes.
    - Otherwise the region changed since the decision: **reopen**. Set status to `open`, replace the anchor text with the current lines, add the round to seen. Reopening a key whose `fixed x` is 2 or more is a kill (see `references/loop.md`).
 5. When a key is marked `fixed`, add 1 to `fixed x` and replace anchor text with the lines as they stand after the fix. When it is marked `rejected` (the owner or the judge's counter-case shows it is not a gap), store the lines as they stand now. This is what makes a later re-raise of unchanged text suppressible.
 6. A key that needs a decision only the owner can make gets status `parked`, with the question written in a note under the table.
 
 After each round add one line to the rounds table below the ledger: round, how many findings were new, how many suppressed, how many keys were newly fixed by that round's fix, and the signal.
+
+The newly fixed cell holds `not yet (fix pending)` until the round's fix plan has run. After it runs, replace `not yet` with the number of keys that plan marked fixed.
 
 ## Worked example: 2 rounds, 4 keys
 

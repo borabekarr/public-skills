@@ -7,7 +7,7 @@ description: Use when deciding whether an outside resource (article, repo, skill
 
 Decide what a resource is worth to `{{TARGET_SYSTEM}}` (the project, agent setup or workflow you are improving; if you have no preference, use your project's agent instructions file plus its skills). Work chunk by chunk: a resource is almost never all good or all bad, so never accept or reject one whole.
 
-Placeholders (replace once for your harness): `{{TARGET_SYSTEM}}` the system you are improving, `{{PROJECT_ROOT}}` its repo, `{{WORK_DIR}}` where notes live (default `.skill-work/evaluate/`), `{{SUBAGENT}}` how to start a fresh helper (none: run that role as a separate fresh pass), `{{STRONG_MODEL}}` the model for scoring and judging, `{{FAST_MODEL}}` the model for cheap passes such as trial arms where speed matters.
+Placeholders (replace once for your harness): `{{TARGET_SYSTEM}}` the system you are improving, `{{PROJECT_ROOT}}` its repo, `{{WORK_DIR}}` where notes live (default `.skill-work/`), `{{SUBAGENT}}` how to start a fresh helper (none: run that role as a separate fresh pass), `{{STRONG_MODEL}}` the model for scoring and judging, `{{FAST_MODEL}}` the model for cheap passes such as trial arms where speed matters.
 
 Rules that hold at every step:
 
@@ -67,7 +67,8 @@ scores: I=<n> R=<n> S=<n> total=<n>/15
 verdict: take | partial | skip (user override if any)
 form: replaces <path> | merge_into <path> <heading> | additive <why nothing covers it> | revise_ours <path> <heading>
 reason: <one or two plain sentences>
-landed: <how the integration check proved it, or "not applicable">
+landed: <how the integration check proved it, verify-failed, or "not applicable">
+consumer: <path:line that loads the change, or "not applicable">
 lookups: <found/nothing/could-not-look lines>
 unknowns: <what is still unconfirmed>
 ```

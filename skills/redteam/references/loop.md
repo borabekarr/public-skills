@@ -7,7 +7,7 @@ The signal is decided from the ledger table (`references/ledger.md`) by the rule
 - open: rows of this run with status `open` (new keys, reopened keys and keys carried over).
 - parked: rows with status `parked`.
 - fixed twice: a row with status `open` whose `fixed x` is 2 or more (it was fixed twice and has come back).
-- newly fixed in round k: the number in the rounds table for that closed round.
+- newly fixed in round k: the number in the rounds table for that closed round, backfilled after the fix plan runs (see `references/ledger.md`).
 
 ## Signal table
 

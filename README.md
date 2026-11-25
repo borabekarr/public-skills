@@ -21,11 +21,11 @@ Replace `<name>` with one of the four folder names. The agent reads the skill, f
 
 ## Install
 
-Copy or symlink one skill folder into the skills directory your harness reads. The exact path per harness is in [ADAPTING.md](ADAPTING.md). Never delete or overwrite an existing skill of the same name: if the name is taken, stop and pick a different folder name or ask the owner.
+Copy or symlink one skill folder into the skills directory your harness reads. The exact path per harness is in [ADAPTING.md](ADAPTING.md). Never delete or overwrite an existing skill of the same name: if the name is taken, stop and ask the owner. If you rename it, change the folder name and the SKILL.md `name` field together.
 
 ## Adapt to your model and harness
 
-The method steps in each skill are the same everywhere. Only a few things change per setup: paths, how helpers are started, and which model fills which seat. Claude Code, Codex CLI and Gemini CLI each read skills from their own folder (documented in ADAPTING.md with the docs link). Grok is covered too, but its skills folder is unverified, so ADAPTING.md gives a fallback and a self-test. Any other agent can be given the SKILL.md text in its system prompt or AGENTS.md. Everything is in [ADAPTING.md](ADAPTING.md), including a paste-ready prompt you can hand to your agent.
+The method steps in each skill are the same everywhere. Only a few things change per setup: paths, how helpers are started, and which model fills which seat. Claude Code, Codex CLI, Gemini CLI and Cursor each read skills from their own folder (documented in ADAPTING.md with the docs link). A plain API call with no agent harness needs a tool loop to run these skills (see ADAPTING.md, Required tools). Grok is covered too, but its skills folder is unverified, so ADAPTING.md gives a fallback and a self-test. Any other agent can be given the SKILL.md text in its system prompt or AGENTS.md. Everything is in [ADAPTING.md](ADAPTING.md), including a paste-ready prompt you can hand to your agent.
 
 ## Safety
 

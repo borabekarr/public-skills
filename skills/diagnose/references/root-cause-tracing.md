@@ -19,7 +19,7 @@ Log immediately **before** the dangerous operation, not after it fails, and incl
 
 ```typescript
 async function gitInit(directory: string) {
-  console.error('DEBUG git init:', { directory, cwd: process.cwd(), stack: new Error().stack });
+  console.error('[DEBUG-a4f2] git init:', { directory, cwd: process.cwd(), stack: new Error().stack });
   await execFileAsync('git', ['init'], { cwd: directory });
 }
 ```

@@ -1,6 +1,6 @@
 # Skip review
 
-The agent that scores a resource must not be the only reader of its skips: a confident wrong skip silently throws away something useful. This file is the whole contract for that second look. It needs no script; the ledgers are small tables you keep in `{{WORK_DIR}}/evaluate/<slug>/`.
+The agent that scores a resource must not be the only reader of its skips: a confident wrong skip silently throws away something useful. This file is the whole contract for that second look. It needs no script; the ledgers are small tables you keep in `{{WORK_DIR}}/evaluate/<slug>/`. `<slug>` is a short lowercase name for the resource being evaluated, for example its repo or article name.
 
 ## 1. Partial rule
 
@@ -60,7 +60,7 @@ Output: one line per unit, exactly `unit | VERDICT | evidence`, VERDICT being AG
 - On DISAGREE the scorer re-reads that unit once, then fixes the verdict or defends it with a new anchor.
 - A unit still disputed, every UNVERIFIED unit, and a whole resource where more than 20 percent of the reviewed units are DISAGREE go to a final judge: one fresh read-only reader, at least as strong as `{{STRONG_MODEL}}`.
 - Give the judge a case file per unit: an excerpt, then Position A and Position B (each side's points and anchors) in random order with no role labels. Record which side is which and map the verdict back afterward.
-- The judge returns `unit | TAKE|PARTIAL|SKIP|TRIAL|KEEP-FOR-LATER | reason`. Its call is final; there is no automatic re-score.
+- The judge returns `unit | TAKE|PARTIAL|SKIP | reason`. Its call is final; there is no automatic re-score. When only a test would settle a unit, the judge answers SKIP with reason `needs trial`, and the main agent may run `references/trial-ab.md` and score again.
 
 ## 7. Summary block
 

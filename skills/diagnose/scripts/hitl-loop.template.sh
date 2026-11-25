@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Human-in-the-loop reproduction loop.
 # Copy this file, edit the steps below, and run it.
-# The agent runs the script; the user follows prompts in their terminal.
+# The user runs the script in their own terminal and pastes the KEY=VALUE lines back to the agent.
 #
 # Usage:
 #   bash hitl-loop.template.sh
@@ -13,6 +13,7 @@
 # At the end, captured values are printed as KEY=VALUE for the agent to parse.
 
 set -euo pipefail
+[ -t 0 ] || { echo 'Run this in your own terminal, then paste the KEY=VALUE lines back.' >&2; exit 2; }
 
 step() {
   local instruction="${1}"

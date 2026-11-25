@@ -43,7 +43,7 @@ Ways to construct one, roughly in this order:
 7. **Property or fuzz loop.** For "sometimes wrong output", run 1000 random inputs and look for the failure mode.
 8. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so `git bisect run` can drive it.
 9. **Differential loop.** Run the same input through old and new versions, or two configs, and diff the outputs.
-10. **Human-in-the-loop script.** Last resort. If a person must click, drive them with `scripts/hitl-loop.template.sh` so the loop stays structured and the captured output comes back to you.
+10. **Human-in-the-loop script.** Last resort. If a person must click, give them `scripts/hitl-loop.template.sh`. The user runs it in their own terminal and pastes the KEY=VALUE output back to you, so the loop stays structured.
 
 ### Iterate on the loop itself
 

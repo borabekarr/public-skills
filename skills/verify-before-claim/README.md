@@ -17,7 +17,7 @@ A skill that stops an agent from shipping a confident but wrong "remove this", "
 
 ## Install
 
-Copy the `verify-before-claim` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and use another folder name instead of replacing it. Never delete anything to make room.
+Copy the `verify-before-claim` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and ask the owner rather than replacing it. If you rename, change the folder name and the SKILL.md `name` field together. Never delete anything to make room.
 
 ## Files
 
@@ -27,14 +27,14 @@ Copy the `verify-before-claim` folder into the skills directory your harness rea
 | `references/hallucination-patterns.md` | Failure shapes, each with a claim, missing evidence and a check |
 | `references/skip-review.md` | A lighter second-look procedure for skipped items in a batch |
 
-Each file stands alone inside this folder; nothing links outside it.
+Each file stands alone inside this folder. The only pointers outside it are the repo-root `ADAPTING.md` (the shared placeholder list, also given in SKILL.md) and `NOTICE.md` (credits); the skill runs without either.
 
 ## Adapt to your model and harness
 
 Works with Claude, Codex, Gemini, Grok, or any other agent that can read files and run commands. Placeholders used here, defined in `ADAPTING.md` at the repo root:
 
 - `{{SUBAGENT}}` is how to start a fresh helper for the reviewer. If your harness cannot, run the review as a separate fresh pass that starts without your drafting context.
-- `{{WORK_DIR}}` is where your harness keeps project notes and logs, used by checklist row 6.
+- `{{NOTES_DIR}}` is where your harness keeps project notes and logs, used by checklist row 6.
 
 What to tune:
 

@@ -27,7 +27,7 @@ if (process.env.NODE_ENV === 'test' && !resolve(directory).startsWith(resolve(tm
 }
 ```
 
-**Debug instrumentation.** When the first three layers all miss a case, a log line before the dangerous operation captures enough context (directory, cwd, stack) to diagnose the gap after the fact.
+**Debug instrumentation.** When the first three layers all miss a case, a log line before the dangerous operation captures enough context (directory, cwd, stack) to diagnose the gap after the fact. This log line is untagged on purpose and is not debug output, so Phase 6 cleanup leaves it.
 
 ## Applying the pattern
 

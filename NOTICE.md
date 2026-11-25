@@ -6,7 +6,7 @@ Some skills in this repository are derived from open source work. Each upstream 
 |---|---|---|---|
 | [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock | The diagnose skill is based on his diagnose skill (published there as diagnosing-bugs). | MIT | Copyright (c) 2026 Matt Pocock |
 | [obra/superpowers](https://github.com/obra/superpowers) (systematic-debugging skill) | The three debugging references: root-cause tracing, condition-based waiting and defense in depth. | MIT | Copyright (c) 2025 Jesse Vincent |
-| [morluto/rea](https://github.com/morluto/rea) | The claim, check, counter-case and evidence method (rea rules) behind the verify-before-claim skill. | MIT | Copyright (c) 2026 morluto |
+| [morluto/rea](https://github.com/morluto/rea) | The claim, check, counter-case and evidence method (rea rules) behind the verify-before-claim skill and the rea-method references of the redteam and evaluate skills. | MIT | Copyright (c) 2026 morluto |
 
 ## MIT License
 

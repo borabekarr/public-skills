@@ -1,6 +1,6 @@
 ---
 name: verify-before-claim
-description: Use before shipping any claim that names a thing to cut, remove, merge, replace, consolidate, or call duplicate, unused, dead or redundant. Requires an 11-item evidence card per claim, checked by an independent reviewer who fails the proposal if any item is blank or hand-waved.
+description: Use before shipping any claim that names a thing to cut, remove, merge, replace, consolidate, or call duplicate, unused, dead or redundant, or before it reports counts about a project. Requires an 11-item evidence card per claim, checked by an independent reviewer who fails the proposal if any item is blank or hand-waved.
 ---
 
 # verify-before-claim
@@ -50,7 +50,7 @@ Terminology: "remove" means removal from this project (unlink or unregister it),
 | 3 | **Source skimmed past the header** | Cite the line count plus one specific behavior observed in the body |
 | 4 | **Reverse reference scan** | Quoted search results for the component's name across top-level instructions, settings, other components, scripts and references. Zero references strengthens the claim; one or more weakens or kills it |
 | 5 | **Change history** | Quoted output of `git log --oneline -10 -- <path>`; note the last-touched date and commit subject |
-| 6 | **Usage in notes and logs** | Searched project notes and logs (`{{WORK_DIR}}` or wherever your harness keeps them) for invocations. Quote any hit, or "no hits" with the search command cited |
+| 6 | **Usage in notes and logs** | Searched project notes and logs (`{{NOTES_DIR}}` or wherever your harness keeps them) for invocations. Quote any hit, or "no hits" with the search command cited |
 | 7 | **Dependency map** | Links, imports and requires that pull this component in, quoted |
 | 8 | **Sibling files in the same directory** | Listed, with a statement of whether the siblings form a unit (remove the unit or none) |
 | 9 | **Future relevance** | For each phase on the card (database, backend, AI, web, mobile, security, ops, QA) mark yes, no or unknown. Unknown is a blocker; resolve it before the claim ships |
@@ -91,4 +91,4 @@ If your project has recorded owner decisions (components that are locked to keep
 
 ## Adapt
 
-Placeholders in this skill: `{{WORK_DIR}}` (where notes and logs live) and `{{SUBAGENT}}` (how to start a fresh helper). They are listed in `ADAPTING.md` at the repo root. See this folder's README for tuning by model and harness.
+Placeholders in this skill: `{{NOTES_DIR}}` (where notes and logs live) and `{{SUBAGENT}}` (how to start a fresh helper). They are listed in `ADAPTING.md` at the repo root. See this folder's README for tuning by model and harness.

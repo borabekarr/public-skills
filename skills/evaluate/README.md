@@ -24,7 +24,7 @@ The skill scores everything against one thing, `{{TARGET_SYSTEM}}`: the project,
 
 ## Install
 
-Copy the `evaluate` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and use another folder name instead of replacing it. Never delete anything to make room.
+Copy the `evaluate` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and ask the owner rather than replacing it. If you rename, change the folder name and the SKILL.md `name` field together. Never delete anything to make room.
 
 ## Files
 
@@ -50,7 +50,7 @@ Each file stands alone inside this folder. The only pointers outside it are the 
 Works with Claude, Codex, Gemini, Grok, or any other agent that can read files and search. Placeholders used here, defined in `ADAPTING.md` at the repo root:
 
 - `{{TARGET_SYSTEM}}` is what you score against (see above).
-- `{{WORK_DIR}}` is where the decision log and review ledgers live (default `.skill-work/evaluate/`).
+- `{{WORK_DIR}}` is where the decision log and review ledgers live (default `.skill-work/`).
 - `{{PROJECT_ROOT}}` is the root of the project searched for consumers.
 - `{{SUBAGENT}}` is how to start a fresh helper for the worker and reviewers. If your harness cannot, run each role as a separate fresh pass that starts without your drafting context.
 - `{{STRONG_MODEL}}` and `{{FAST_MODEL}}` name the models for judging and for cheap passes.

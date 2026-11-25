@@ -10,7 +10,7 @@ await new Promise(r => setTimeout(r, 50));
 const result = getResult();
 
 // right: waiting for the condition
-await waitFor(() => getResult() !== undefined);
+await waitFor(() => getResult() !== undefined, 'result to be available');
 const result = getResult();
 ```
 
@@ -34,7 +34,7 @@ async function waitFor<T>(
 }
 ```
 
-Common shapes: wait for an event (`waitFor(() => events.find(e => e.type === 'DONE'))`), a state (`waitFor(() => machine.state === 'ready')`), a count (`waitFor(() => items.length >= 5)`), or a file (`waitFor(() => fs.existsSync(path))`).
+Common shapes: wait for an event (`waitFor(() => events.find(e => e.type === 'DONE'), 'done event')`), a state (`waitFor(() => machine.state === 'ready', 'machine ready')`), a count (`waitFor(() => items.length >= 5, 'five items')`), or a file (`waitFor(() => fs.existsSync(path), 'file to exist')`).
 
 ## Mistakes to avoid
 
@@ -48,7 +48,7 @@ Common shapes: wait for an event (`waitFor(() => events.find(e => e.type === 'DO
 If you are testing actual timing behavior (debounce, throttle, a fixed tick interval), a raw delay is legitimate, but only after first waiting for the triggering condition, and only with a comment stating the known interval it is based on:
 
 ```typescript
-await waitForEvent(manager, 'TOOL_STARTED'); // first: wait for the condition
+await waitFor(() => manager.events.find(e => e.type === 'TOOL_STARTED'), 'tool start'); // first: wait for the condition
 await new Promise(r => setTimeout(r, 200));   // then: 2 ticks at 100ms, documented
 ```
 

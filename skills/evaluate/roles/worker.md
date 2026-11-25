@@ -37,7 +37,7 @@ LOOKUPS:
 
 ## Workflow
 
-1. Run the safety checklist. Report each pattern as found or not found. Stop on a confirmed hard block and report it.
+1. Run the safety checklist. Report each pattern as found or not found. Pattern 8 (hidden characters) needs the command in `references/security-scan.md`; without it, report pattern 8 as `could-not-look`. Stop on a confirmed hard block and report it.
 2. Split into chunks. Write the coverage table.
 3. For each chunk: Adaptation Sketch, then I, R, S, total, verdict.
 4. Write the skip ledger rows for every skip, including the `Differs:` clause for duplicates.
@@ -48,4 +48,4 @@ LOOKUPS:
    - no skip rests on a technology label or an author's setup requirement
    - every take has exactly one `form` and a consumer to wire
 6. Emit one proposal packet per take or partial (format in `references/proposal-packet.md`), then stop and wait for a verdict. Do not continue past an unanswered packet for the same target.
-7. On a verdict: APPROVE means write the change exactly as approved and report; REVISE means resubmit against the guidance; REJECT means stop that packet and record the reason.
+7. On a verdict: APPROVE means report back so the main agent writes the approved packet exactly and runs the integration check; REVISE means resubmit against the guidance; REJECT means stop that packet and record the reason.

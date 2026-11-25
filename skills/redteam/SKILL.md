@@ -20,7 +20,7 @@ Detail files, all inside this folder:
 - `references/rea-method.md`: the claim and check method every finding follows.
 - `roles/reader.md` and `roles/judge.md`: the two prompts for the two seats.
 
-Placeholders (replace once for your harness): `{{PROJECT_ROOT}}` the repo being reviewed, `{{WORK_DIR}}` where notes live (default `.skill-work/redteam/`), `{{SUBAGENT}}` how to start a fresh helper, `{{FAST_MODEL}}` for the reader, `{{STRONG_MODEL}}` for the judge. No helper available: see Single-agent mode below.
+Placeholders (replace once for your harness): `{{PROJECT_ROOT}}` the repo being reviewed, `{{WORK_DIR}}` where notes live (default `.skill-work/`), `{{SUBAGENT}}` how to start a fresh helper, `{{FAST_MODEL}}` for the reader, `{{STRONG_MODEL}}` for the judge. No helper available: see Single-agent mode below.
 
 Method: judging follows `references/rea-method.md`. Every finding states what was looked at and ends in a lookup state: `found`, `nothing` or `could-not-look`. Unconfirmed items are marked, never guessed.
 
@@ -51,7 +51,7 @@ Method: judging follows `references/rea-method.md`. Every finding states what wa
 
 Check these after every judge pass. They live in the ledger and `references/loop.md`; this is the same list in short form:
 - Round cap: 3 rounds at most. At round 3, stop and report whatever is still open.
-- Kill: 2 rounds in a row with zero newly fixed keys, or any key that returns to open after being fixed twice (`fixed x` is 2 and its status is open again). After a kill, never start a new redteam on the same change.
+- Kill: (from round 3) the last 2 closed rounds each had zero newly fixed keys, or any key returns to open with `fixed x` of 2 or more. After a kill, never start a new redteam on the same change.
 - Done: zero open and zero parked keys after a judge pass.
 - Park: no open key left, at least one key parked for the owner's decision.
 - A key marked `fixed` or `rejected` stays suppressed while its anchor text is byte-identical to the stored copy.

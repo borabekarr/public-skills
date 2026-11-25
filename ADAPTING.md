@@ -10,6 +10,7 @@ Grep `skills/` for `{{` to confirm this table is complete. Replace each one once
 |---|---|---|
 | `{{PROJECT_ROOT}}` | The repo or folder being reviewed or protected. | The current working folder. |
 | `{{WORK_DIR}}` | Where notes, ledgers, change maps and logs are written. | `.skill-work/` in the project root (add it to your ignore file). |
+| `{{NOTES_DIR}}` | Where the project already keeps notes, logs and history the agent can search. | The project root. |
 | `{{TARGET_SYSTEM}}` | What the evaluate skill scores resources against: the project, agent setup or workflow you are improving. | Your project's agent instructions file plus its skills. |
 | `{{SUBAGENT}}` | How to start a fresh helper with no memory of the main session. | A separate fresh pass (see Helpers). |
 | `{{STRONG_MODEL}}` | The model for seats that decide (the redteam judge, quality trials). | Your most capable available model. |
@@ -21,9 +22,20 @@ Write model names the way your harness expects them. This repo names no specific
 
 If your harness has subagents, use them for the reader or judge role; otherwise run the role as a separate fresh pass that starts without your drafting context. The method needs the seats to be different readers, not a particular API.
 
+## Required tools
+
+| Skill | Tools it needs |
+|---|---|
+| redteam | read, search, shell with git |
+| evaluate | read, search, fetch; shell for the pattern 8 hidden-character command (see `skills/evaluate/references/security-scan.md`) |
+| diagnose | read, search, shell |
+| verify-before-claim | read, search, shell with git |
+
+If you call a model through a plain API with no agent harness, you must run a tool loop that gives the model these tools (file read, search, shell, and fetch for evaluate); a bare chat call cannot run these skills.
+
 ## Frontmatter
 
-Keep `name` and `description` in each SKILL.md. Other frontmatter keys may be rejected outside the harness that defines them. The `name` must match the folder name.
+Keep `name` and `description` in each SKILL.md. Other frontmatter keys may be rejected outside the harness that defines them. The `name` must match the folder name, so change both together if you rename.
 
 ## Claude Code
 
@@ -46,16 +58,23 @@ Keep `name` and `description` in each SKILL.md. Other frontmatter keys may be re
 - Status: verified 2026-11. The neutral target that Codex and Gemini both read is the `.agents/skills/` folder (https://developers.openai.com/codex/skills).
 - Self-test: run `gemini skills list`, or ask your agent to list your skills.
 
+## Cursor
+
+- Install path: `.agents/skills/<name>/` or `.cursor/skills/<name>/` inside a project; `~/.agents/skills/<name>/` or `~/.cursor/skills/<name>/` for all projects. Cursor also loads `.claude/skills/`, `.codex/skills/` and their home-folder versions for compatibility. `name` and `description` are required, and `name` must match the folder name.
+- Docs: https://cursor.com/docs/context/skills
+- Status: verified 2026-11.
+- Self-test: ask your agent to list your skills and check the new name appears.
+
 ## Grok
 
 - Install path: unverified. The Grok Build CLI says AGENTS.md and skills work, but its skills folder was not confirmed. Check https://x.ai/news/grok-build-cli and your CLI's own help for the current folder.
 - Status: unverified, check https://x.ai/news/grok-build-cli
-- Fallback that does not need a skills folder: paste the SKILL.md text into your AGENTS.md (or the system prompt) and keep the skill folder in your project so the `references/` files can be read.
+- Fallback that does not need a skills folder: paste the SKILL.md text into your AGENTS.md (or the system prompt) and keep the skill folder in your project so the `references/` files can be read. Put one line above the pasted text: `All relative paths in this skill are relative to <path of the kept skill folder>.` For example: `All relative paths in this skill are relative to tools/skills/redteam.` Without it, pointers to `references/`, `roles/` and `scripts/` resolve against the project root and miss.
 - Self-test: ask your agent to list your skills. If the name is missing, use the fallback and ask it to quote the first line of the skill to prove it was loaded.
 
 ## Any other agent
 
-- Paste the SKILL.md text into the system prompt or the agent's AGENTS.md style instruction file, and keep the folder in the project so relative links to `references/` and `roles/` resolve. If the agent reads a skills folder, `.agents/skills/` is the likeliest neutral choice (see https://geminicli.com/docs/cli/skills/), but that is unverified for your tool: check its own docs.
+- Paste the SKILL.md text into the system prompt or the agent's AGENTS.md style instruction file, and keep the folder in the project so relative links to `references/` and `roles/` resolve. Put one line above the pasted text: `All relative paths in this skill are relative to <path of the kept skill folder>.` For example: `All relative paths in this skill are relative to tools/skills/redteam.` If the agent reads a skills folder, `.agents/skills/` is the likeliest neutral choice (see https://geminicli.com/docs/cli/skills/), but that is unverified for your tool: check its own docs.
 - Self-test: ask your agent to list your skills, or to quote the skill's description line. If it cannot, the skill is not loaded.
 
 ## Prompt for your agent
@@ -68,6 +87,7 @@ Read skills/<name>/README.md and skills/<name>/SKILL.md, then install this skill
 Placeholders to resolve, and nothing else:
 - {{PROJECT_ROOT}}: the repo I am working in
 - {{WORK_DIR}}: a notes folder (default .skill-work/ in the project root)
+- {{NOTES_DIR}}: where the project already keeps notes, logs and history (default the project root)
 - {{TARGET_SYSTEM}}: what I am improving (ask me if unclear)
 - {{SUBAGENT}}: how to start a fresh helper in this harness, or "a separate fresh pass" if it has none
 - {{STRONG_MODEL}}: the strongest model available to me

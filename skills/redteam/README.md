@@ -19,7 +19,7 @@ A skill that reviews one change and what it touches for gaps and weak spots, the
 
 ## Install
 
-Copy the `redteam` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and use another folder name instead of replacing it. Never delete anything to make room.
+Copy the `redteam` folder into the skills directory your harness reads. Copy only: if a skill with the same name already exists there, keep it and ask the owner rather than replacing it. If you rename, change the folder name and the SKILL.md `name` field together. Never delete anything to make room.
 
 ## Files
 
@@ -42,7 +42,7 @@ Each file stands alone inside this folder. The only pointers outside it are the 
 Works with Claude, Codex, Gemini, Grok, or any other agent that can read files, search them and run a few commands. Placeholders used here, defined in `ADAPTING.md` at the repo root:
 
 - `{{SUBAGENT}}` is how to start a fresh helper for the reader and the judge. If your harness cannot, use Single-agent mode below.
-- `{{WORK_DIR}}` is where the change map, ledger and fix plans are written (default `.skill-work/redteam/`).
+- `{{WORK_DIR}}` is where the change map, ledger and fix plans are written (default `.skill-work/`).
 - `{{FAST_MODEL}}` is the seat for the reader, `{{STRONG_MODEL}}` the seat for the judge. Name your own models there; the role files carry no model names.
 - `{{PROJECT_ROOT}}` is the repository being reviewed.
 
