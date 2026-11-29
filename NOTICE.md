@@ -12,7 +12,13 @@ Some skills in this repository are derived from open source work. Each upstream 
 | [juandinella/microinteractions.dev](https://github.com/juandinella/microinteractions.dev) | The reduced-motion crossfade rule and the real-pointer-movement hover filters in emil-design-eng. | MIT | Copyright (c) 2026 Juan Di Nella |
 | [kosta4a/tactile-design](https://github.com/kosta4a/tactile-design) | Motion ratios and the cause-of-motion rules in the animate recipes. | MIT | Copyright (c) 2026 the tactile-design authors |
 | [Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill) | The fail-safe reveal rule in the animate recipes (skill instructions are MIT under its LICENSE). | MIT | Copyright (c) 2026 MotionSites |
-| [nexu-io/open-design](https://github.com/nexu-io/open-design) | The animation discipline rules in emil-design-eng, rewritten and changed. | Apache-2.0 | See the upstream repository |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | The animation discipline rules in emil-design-eng, and the form validation and accessibility floor references in better-accessibility, rewritten and changed. | Apache-2.0 | See the upstream repository |
+| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) by Jakub Krehel | The better-layout and better-accessibility skills, and parts of make-interfaces-feel-better. | MIT | Copyright (c) 2026 Jakub Krehel |
+| [jakubkrehel/make-interfaces-feel-better](https://github.com/jakubkrehel/make-interfaces-feel-better) by Jakub Krehel | The make-interfaces-feel-better skill. | MIT | Copyright (c) 2026 Jakub Krehel |
+| [pritamux/gridlines](https://github.com/pritamux/gridlines) by Pritam Paul | The gridlines skill and its probe.js (upstream LICENSE kept in the skill folder). | MIT | Copyright (c) 2026 Pritam Paul |
+| [raphaelsalaja/skills](https://github.com/raphaelsalaja/skills) by Raphael Salaja | Alignment rules in better-layout and make-interfaces-feel-better, and the progressive blur reference. | MIT | Copyright (c) 2026 Raphael Salaja |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Accessibility, form validation and CSS detail rules in better-accessibility and better-layout, rewritten and changed. | Apache-2.0 | See the upstream repository |
+| [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Polish rules in make-interfaces-feel-better, rewritten and changed. | Apache-2.0 | See the upstream repository |
 
 ## MIT License
 

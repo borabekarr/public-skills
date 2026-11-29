@@ -1,6 +1,6 @@
 # public-skills
 
-Ten agent skills: four for reviewing changes, vetting outside resources, debugging hard bugs and checking claims before they ship, five for UI motion craft, and one for handing a session over to the next. Each skill is a plain folder of Markdown (plus one shell template) that any coding agent can read and follow. Nothing here depends on one vendor: you give a skill folder to your agent, it adapts a handful of placeholders and paths to your harness, and installs it by copying.
+Fourteen agent skills: four for reviewing changes, vetting outside resources, debugging hard bugs and checking claims before they ship, five for UI motion craft, four for UI layout, accessibility and polish, and one for handing a session over to the next. Each skill is a plain folder of Markdown (plus one shell template) that any coding agent can read and follow. Nothing here depends on one vendor: you give a skill folder to your agent, it adapts a handful of placeholders and paths to your harness, and installs it by copying.
 
 ## The skills
 
@@ -24,13 +24,24 @@ Five skills for UI animation, adapted from Emil Kowalski's [emilkowalski/skills]
 | find-animation-opportunities | Lists every state and transition first, then gates each candidate for restraint. | You want to know what should animate but doesn't. | [skills/find-animation-opportunities](skills/find-animation-opportunities) |
 | improve-animations | Read-only audit of all motion in a codebase, written up as self-contained fix plans. | You want a codebase-wide motion audit. | [skills/improve-animations](skills/improve-animations) |
 
+### UI craft skills
+
+Four skills for layout, accessibility and finish. Each installs on its own.
+
+| Skill | What it does | Use it when | Folder |
+|---|---|---|---|
+| better-layout | Grouping, alignment, reading order, progressive disclosure, breakpoints and RTL with logical properties. | You build or review a layout. | [skills/better-layout](skills/better-layout) |
+| better-accessibility | Focus, keyboard, ARIA, forms, screen readers, hit areas and reduced motion, with WCAG recipes. | You build or review modals, menus, forms or widgets. | [skills/better-accessibility](skills/better-accessibility) |
+| make-interfaces-feel-better | Polish pass: concentric radius, optical alignment, shadow borders, hit areas, press scale, icon motion. | A finished component still feels off. | [skills/make-interfaces-feel-better](skills/make-interfaces-feel-better) |
+| gridlines | A browser probe draws guide lines and reports every item that misses its edge, then padding gets fixed at the container. | Edges don't line up or padding looks off. | [skills/gridlines](skills/gridlines) |
+
 ## Quick start
 
 Give your agent this repo URL, or one skill folder plus `ADAPTING.md` (the skill folders point to it), and say:
 
 > Read skills/<name>/README.md, adapt it per ADAPTING.md, install it.
 
-Replace `<name>` with one of the ten folder names. The agent reads the skill, fills the placeholders listed in [ADAPTING.md](ADAPTING.md), and copies the folder into your harness's skills directory. Then ask the agent to list your skills to confirm the new one shows up.
+Replace `<name>` with one of the fourteen folder names. The agent reads the skill, fills the placeholders listed in [ADAPTING.md](ADAPTING.md), and copies the folder into your harness's skills directory. Then ask the agent to list your skills to confirm the new one shows up.
 
 ## Install
 
