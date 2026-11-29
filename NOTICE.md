@@ -7,6 +7,12 @@ Some skills in this repository are derived from open source work. Each upstream 
 | [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock | The diagnose skill is based on his diagnose skill (published there as diagnosing-bugs). | MIT | Copyright (c) 2026 Matt Pocock |
 | [obra/superpowers](https://github.com/obra/superpowers) (systematic-debugging skill) | The three debugging references: root-cause tracing, condition-based waiting and defense in depth. | MIT | Copyright (c) 2025 Jesse Vincent |
 | [morluto/rea](https://github.com/morluto/rea) | The claim, check, counter-case and evidence method (rea rules) behind the verify-before-claim skill and the rea-method references of the redteam and evaluate skills. | MIT | Copyright (c) 2026 morluto |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) by Emil Kowalski | The five motion skills (emil-design-eng, animate, review-animations, find-animation-opportunities, improve-animations) are adapted from his skills and craft bar. | MIT | Copyright (c) 2026 Emil Kowalski |
+| [Jakubantalik/transitions-dev](https://github.com/Jakubantalik/transitions-dev) | Close-delay and stagger rules and the accordion grid recipe in the animate skill. | MIT | Copyright (c) 2026 Jakub Antalík |
+| [juandinella/microinteractions.dev](https://github.com/juandinella/microinteractions.dev) | The reduced-motion crossfade rule and the real-pointer-movement hover filters in emil-design-eng. | MIT | Copyright (c) 2026 Juan Di Nella |
+| [kosta4a/tactile-design](https://github.com/kosta4a/tactile-design) | Motion ratios and the cause-of-motion rules in the animate recipes. | MIT | Copyright (c) 2026 the tactile-design authors |
+| [Motionsites-AI/claude-skill](https://github.com/Motionsites-AI/claude-skill) | The fail-safe reveal rule in the animate recipes (skill instructions are MIT under its LICENSE). | MIT | Copyright (c) 2026 MotionSites |
+| [nexu-io/open-design](https://github.com/nexu-io/open-design) | The animation discipline rules in emil-design-eng, rewritten and changed. | Apache-2.0 | See the upstream repository |
 
 ## MIT License
 
